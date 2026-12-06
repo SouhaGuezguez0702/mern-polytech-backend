@@ -25,7 +25,7 @@ app.use(cors({
   }
 }));
 app.use(express.json());
-
+app.get('/', (req, res) => res.send('API MERN Polytech en ligne. Voir /api/health'));
 // Sonde de disponibilité (Render)
 app.get('/api/health', (req, res) => {
   res.status(200).json({
