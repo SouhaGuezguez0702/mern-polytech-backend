@@ -7,6 +7,6 @@ throw new Error ("L’URI MongoDB est manquant dans les variables d’ environne
 await mongoose . connect (uri , {
 autoIndex : true // Génère automatiquement les index (ex: unique ) en dé veloppement
 }) ;
-console . log('Connexion a MongoDB Atlas reussie avec succes !') ;
+console.log(`Connexion MongoDB reussie -> hote : ${mongoose.connection.host}, base : ${mongoose.connection.name}`);
 }
 module . exports = connectDB ;

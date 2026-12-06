@@ -11,7 +11,8 @@ const aiRoutes = require('./Router/aiRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']); // DNS Google + Cloudflare (requêtes SRV pour Atlas)
 // CORS : localhost en dev + l'URL Vercel en production (CORS_ORIGINS)
 const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173')
   .split(',')
